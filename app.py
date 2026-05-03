@@ -1,4 +1,4 @@
-# V45 ADMINCUT AI ELITE
+# V50 ADMINCUT AI ELITE
 # DEL 1 AF 6
 # app.py
 
@@ -16,11 +16,13 @@ from urllib.parse import parse_qs
 
 
 # ============================================================
-# SYSTEM
+# SYSTEM - LOCAL + RENDER READY
 # ============================================================
 
-HOST = "127.0.0.1"
-PORT = 8000
+IS_RENDER = os.environ.get("RENDER", "").lower() == "true"
+
+HOST = "0.0.0.0" if IS_RENDER else "127.0.0.1"
+PORT = int(os.environ.get("PORT", "8000"))
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -63,7 +65,7 @@ DEFAULT_SETTINGS = {
     "company_name": "AdminCut AI",
     "company_type": "QWANTI",
     "company_note": "",
-    "language": "da",
+    "language": "en",
     "stress_sensitivity": "normal",
     "bonus_mode": True,
     "alert_mode": True
@@ -178,6 +180,10 @@ TEXTS = {
         "pro_plan": "Pro",
         "elite_plan": "Elite",
         "per_month": "pr. måned",
+        "plans_intro": "Demo af kommende abonnementsstruktur.",
+        "starter_price": "199 kr",
+        "pro_price": "399 kr",
+        "elite_price": "799 kr",
 
         "no_employees": "Ingen medarbejdere endnu.",
         "no_absence": "Ingen aktivt fravær.",
@@ -201,6 +207,30 @@ TEXTS = {
         "placeholder_equipment_name": "Fx Trailer, firmabil, nøglekort",
         "placeholder_equipment_type": "Fx Trailer, bil, maskine",
         "placeholder_borrowed_by": "Fx Lager eller Daniel Olsen",
+
+        "table_name": "Navn",
+        "table_department": "Afdeling",
+        "table_team": "Team",
+        "table_position": "Stilling",
+        "table_hours": "Timer",
+        "table_reason": "Årsag",
+        "table_from": "Fra",
+        "table_to": "Til",
+        "table_title": "Titel",
+        "table_priority": "Prioritet",
+        "table_owner": "Ansvarlig",
+        "table_description": "Beskrivelse",
+        "table_equipment": "Udstyr",
+        "table_type": "Type",
+        "table_borrowed_by": "Lånt af",
+        "table_return": "Tilbage",
+        "table_status": "Status",
+        "table_time": "Tid",
+        "table_message": "Besked",
+        "table_data": "Data",
+
+        "test_intro": "Her kan du indlæse testdata og scenarier.",
+        "not_found": "Siden findes ikke.",
 
         "lang_da": "Dansk",
         "lang_en": "English"
@@ -309,6 +339,10 @@ TEXTS = {
         "pro_plan": "Pro",
         "elite_plan": "Elite",
         "per_month": "per month",
+        "plans_intro": "Demo of the upcoming subscription structure.",
+        "starter_price": "29 €",
+        "pro_price": "59 €",
+        "elite_price": "109 €",
 
         "no_employees": "No employees yet.",
         "no_absence": "No active absence.",
@@ -333,6 +367,30 @@ TEXTS = {
         "placeholder_equipment_type": "Example: Trailer, vehicle, machine",
         "placeholder_borrowed_by": "Example: Warehouse or Daniel Olsen",
 
+        "table_name": "Name",
+        "table_department": "Department",
+        "table_team": "Team",
+        "table_position": "Position",
+        "table_hours": "Hours",
+        "table_reason": "Reason",
+        "table_from": "From",
+        "table_to": "To",
+        "table_title": "Title",
+        "table_priority": "Priority",
+        "table_owner": "Owner",
+        "table_description": "Description",
+        "table_equipment": "Equipment",
+        "table_type": "Type",
+        "table_borrowed_by": "Borrowed By",
+        "table_return": "Return",
+        "table_status": "Status",
+        "table_time": "Time",
+        "table_message": "Message",
+        "table_data": "Data",
+
+        "test_intro": "Here you can load demo data and test scenarios.",
+        "not_found": "Page not found.",
+
         "lang_da": "Dansk",
         "lang_en": "English"
     }
@@ -344,8 +402,8 @@ TEXTS = {
 # ============================================================
 
 def tr(settings, key):
-    lang = settings.get("language", "da")
-    return TEXTS.get(lang, TEXTS["da"]).get(key, key)
+    lang = settings.get("language", "en")
+    return TEXTS.get(lang, TEXTS["en"]).get(key, key)
 
 
 def esc(value):
@@ -381,7 +439,7 @@ def write_json(path, data):
 
 
 # === DEL 2 AF 6 SKAL SÆTTES IND HER NEDENUNDER ===
-# V45 ADMINCUT AI ELITE
+# V50 ADMINCUT AI ELITE
 # DEL 2 AF 6
 # app.py
 
@@ -505,76 +563,152 @@ def add_history(title, text):
 # ============================================================
 
 def install_demo_data():
-    employees = [
-        {
-            "id": str(uuid.uuid4()),
-            "name": "Anne Jensen",
-            "department": "Kontor",
-            "team": "Administration",
-            "position": "Koordinator",
-            "hours": "37"
-        },
-        {
-            "id": str(uuid.uuid4()),
-            "name": "Bo Nielsen",
-            "department": "Lager",
-            "team": "Morgenhold",
-            "position": "Lagermedarbejder",
-            "hours": "37"
-        },
-        {
-            "id": str(uuid.uuid4()),
-            "name": "Camilla Hansen",
-            "department": "Produktion",
-            "team": "Aftenhold",
-            "position": "Operatør",
-            "hours": "37"
-        },
-        {
-            "id": str(uuid.uuid4()),
-            "name": "Daniel Olsen",
-            "department": "Lager",
-            "team": "Morgenhold",
-            "position": "Truckfører",
-            "hours": "37"
-        }
-    ]
+    settings = load_settings()
+    lang = settings.get("language", "en")
 
-    absence = [
-        {
-            "id": str(uuid.uuid4()),
-            "name": "Bo Nielsen",
-            "department": "Lager",
-            "reason": "Sygdom",
-            "from_date": today_str(),
-            "to_date": "",
-            "resolved": False
-        }
-    ]
+    if lang == "da":
+        employees = [
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Anne Jensen",
+                "department": "Kontor",
+                "team": "Administration",
+                "position": "Koordinator",
+                "hours": "37"
+            },
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Bo Nielsen",
+                "department": "Lager",
+                "team": "Morgenhold",
+                "position": "Lagermedarbejder",
+                "hours": "37"
+            },
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Camilla Hansen",
+                "department": "Produktion",
+                "team": "Aftenhold",
+                "position": "Operatør",
+                "hours": "37"
+            },
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Daniel Olsen",
+                "department": "Lager",
+                "team": "Morgenhold",
+                "position": "Truckfører",
+                "hours": "37"
+            }
+        ]
 
-    problems = [
-        {
-            "id": str(uuid.uuid4()),
-            "title": "For få medarbejdere på lager",
-            "department": "Lager",
-            "priority": "High",
-            "owner": "Anne Jensen",
-            "description": "Lageret er underbemandet efter sygdom.",
-            "resolved": False
-        }
-    ]
+        absence = [
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Bo Nielsen",
+                "department": "Lager",
+                "reason": "Sygdom",
+                "from_date": today_str(),
+                "to_date": "",
+                "resolved": False
+            }
+        ]
 
-    rentals = [
-        {
-            "id": str(uuid.uuid4()),
-            "name": "Trailer 1",
-            "equipment_type": "Trailer",
-            "borrowed_by": "Daniel Olsen",
-            "return_date": "",
-            "status": "in_use",
-            "resolved": False
-        }
-    ]
+        problems = [
+            {
+                "id": str(uuid.uuid4()),
+                "title": "For få medarbejdere på lager",
+                "department": "Lager",
+                "priority": "High",
+                "owner": "Anne Jensen",
+                "description": "Lageret er underbemandet efter sygdom.",
+                "resolved": False
+            }
+        ]
+
+        rentals = [
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Trailer 1",
+                "equipment_type": "Trailer",
+                "borrowed_by": "Daniel Olsen",
+                "return_date": "",
+                "status": "in_use",
+                "resolved": False
+            }
+        ]
+
+    else:
+        employees = [
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Anne Jensen",
+                "department": "Office",
+                "team": "Administration",
+                "position": "Coordinator",
+                "hours": "37"
+            },
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Bo Nielsen",
+                "department": "Warehouse",
+                "team": "Morning Shift",
+                "position": "Warehouse Worker",
+                "hours": "37"
+            },
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Camilla Hansen",
+                "department": "Production",
+                "team": "Evening Shift",
+                "position": "Operator",
+                "hours": "37"
+            },
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Daniel Olsen",
+                "department": "Warehouse",
+                "team": "Morning Shift",
+                "position": "Forklift Driver",
+                "hours": "37"
+            }
+        ]
+
+        absence = [
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Bo Nielsen",
+                "department": "Warehouse",
+                "reason": "Sick leave",
+                "from_date": today_str(),
+                "to_date": "",
+                "resolved": False
+            }
+        ]
+
+        problems = [
+            {
+                "id": str(uuid.uuid4()),
+                "title": "Too few employees in warehouse",
+                "department": "Warehouse",
+                "priority": "High",
+                "owner": "Anne Jensen",
+                "description": "The warehouse is understaffed due to sickness.",
+                "resolved": False
+            }
+        ]
+
+        rentals = [
+            {
+                "id": str(uuid.uuid4()),
+                "name": "Trailer 1",
+                "equipment_type": "Trailer",
+                "borrowed_by": "Daniel Olsen",
+                "return_date": "",
+                "status": "in_use",
+                "resolved": False
+            }
+        ]
 
     save_employees(employees)
     save_absence(absence)
@@ -601,13 +735,13 @@ def analyze_manager_notes(notes):
 
     absence_words = [
         "syg", "sygemeldt", "barn syg", "fravær", "ikke mødt",
-        "sick", "absence", "ill"
+        "sick", "absence", "ill", "sick leave"
     ]
 
     problem_words = [
         "problem", "mangel", "kaos", "presset", "travlt",
         "forsinket", "stop", "stoppet", "kritisk",
-        "stress", "broken", "issue", "delay"
+        "stress", "broken", "issue", "delay", "pressure", "critical"
     ]
 
     equipment_words = [
@@ -633,7 +767,7 @@ def analyze_manager_notes(notes):
             result["risk_points"] += 10
             break
 
-    if "stress" in text or "presset" in text or "overarbejde" in text:
+    if "stress" in text or "presset" in text or "overarbejde" in text or "overload" in text:
         result["stress"] = True
         result["risk_points"] += 20
 
@@ -641,6 +775,8 @@ def analyze_manager_notes(notes):
 
 
 def calculate_ai_status():
+    settings = load_settings()
+
     employees = load_employees()
     absence = load_absence()
     problems = load_problems()
@@ -652,7 +788,7 @@ def calculate_ai_status():
 
     broken_equipment = 0
     for rental in rentals:
-        if rental.get("status") == "broken":
+        if rental.get("status") in ["broken", "missing"]:
             broken_equipment += 1
 
     score = 100
@@ -675,29 +811,29 @@ def calculate_ai_status():
         state_text = "risk_stable"
         trend = "trend_flat"
         color = COLOR_GREEN
-        action = "Fortsæt normal drift og følg udviklingen."
-        prediction = "Virksomheden ser stabil ud de næste dage."
+        action = tr(settings, "ai_action_stable") if "ai_action_stable" in TEXTS.get(settings.get("language", "en"), {}) else ("Continue normal operation and monitor development." if settings.get("language") == "en" else "Fortsæt normal drift og følg udviklingen.")
+        prediction = tr(settings, "ai_prediction_stable") if "ai_prediction_stable" in TEXTS.get(settings.get("language", "en"), {}) else ("The company appears stable for the next few days." if settings.get("language") == "en" else "Virksomheden ser stabil ud de næste dage.")
     elif score >= 60:
         state = "warning"
         state_text = "risk_pressure"
         trend = "trend_up"
         color = COLOR_YELLOW
-        action = "Omfordel medarbejdere og reager hurtigt på fravær."
-        prediction = "Der er risiko for ekstra pres indenfor 1-3 dage."
+        action = "Reallocate employees and respond quickly to absence." if settings.get("language") == "en" else "Omfordel medarbejdere og reager hurtigt på fravær."
+        prediction = "There is a risk of extra pressure within 1-3 days." if settings.get("language") == "en" else "Der er risiko for ekstra pres indenfor 1-3 dage."
     elif score >= 40:
         state = "critical"
         state_text = "risk_high"
         trend = "trend_up"
         color = COLOR_ORANGE
-        action = "Ledelsen bør handle straks og prioritere de vigtigste problemer."
-        prediction = "Flere problemer kan opstå meget hurtigt."
+        action = "Management should act immediately and prioritize the most important problems." if settings.get("language") == "en" else "Ledelsen bør handle straks og prioritere de vigtigste problemer."
+        prediction = "More problems may appear very quickly." if settings.get("language") == "en" else "Flere problemer kan opstå meget hurtigt."
     else:
         state = "danger"
         state_text = "risk_breakdown"
         trend = "trend_up"
         color = COLOR_RED
-        action = "Risiko for driftsstop. Der skal handles nu."
-        prediction = "Der er stor sandsynlighed for sammenbrud eller kaos."
+        action = "Risk of operational shutdown. Action is required now." if settings.get("language") == "en" else "Risiko for driftsstop. Der skal handles nu."
+        prediction = "There is a high probability of breakdown or chaos." if settings.get("language") == "en" else "Der er stor sandsynlighed for sammenbrud eller kaos."
 
     return {
         "score": score,
@@ -719,9 +855,12 @@ def calculate_ai_status():
 # ============================================================
 
 def page_start(title):
+    settings = load_settings()
+    page_lang = settings.get("language", "en")
+
     return f"""
 <!DOCTYPE html>
-<html lang="da">
+<html lang="{esc(page_lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -936,7 +1075,7 @@ def page_end():
 
 
 # === DEL 3 AF 6 SKAL SÆTTES IND HER NEDENUNDER ===
-# V45 ADMINCUT AI ELITE
+# V50 ADMINCUT AI ELITE
 # DEL 3 AF 6
 # app.py
 
@@ -1127,25 +1266,11 @@ def employees_page():
 
         <form method="POST" action="/save_employee">
 
-            <input
-                name="name"
-                placeholder="{tr(settings, 'placeholder_employee_name')}">
-
-            <input
-                name="department"
-                placeholder="{tr(settings, 'placeholder_department')}">
-
-            <input
-                name="team"
-                placeholder="{tr(settings, 'placeholder_team')}">
-
-            <input
-                name="position"
-                placeholder="{tr(settings, 'placeholder_position')}">
-
-            <input
-                name="hours"
-                placeholder="37">
+            <input name="name" placeholder="{tr(settings, 'placeholder_employee_name')}">
+            <input name="department" placeholder="{tr(settings, 'placeholder_department')}">
+            <input name="team" placeholder="{tr(settings, 'placeholder_team')}">
+            <input name="position" placeholder="{tr(settings, 'placeholder_position')}">
+            <input name="hours" placeholder="37">
 
             <button type="submit">{tr(settings, "save")}</button>
         </form>
@@ -1156,39 +1281,31 @@ def employees_page():
 """
 
     if not employees:
-        page += f"""
-        <p class="small">{tr(settings, "no_employees")}</p>
-"""
+        page += f'<p class="small">{tr(settings, "no_employees")}</p>'
     else:
-        page += """
-        <table>
-            <tr>
-                <th>Navn</th>
-                <th>Afdeling</th>
-                <th>Team</th>
-                <th>Stilling</th>
-                <th>Timer</th>
-            </tr>
+        page += f"""
+<table>
+<tr>
+    <th>{tr(settings, "table_name")}</th>
+    <th>{tr(settings, "table_department")}</th>
+    <th>{tr(settings, "table_team")}</th>
+    <th>{tr(settings, "table_position")}</th>
+    <th>{tr(settings, "table_hours")}</th>
+</tr>
 """
         for employee in employees:
             page += f"""
-            <tr>
-                <td>{esc(employee.get("name", ""))}</td>
-                <td>{esc(employee.get("department", ""))}</td>
-                <td>{esc(employee.get("team", ""))}</td>
-                <td>{esc(employee.get("position", ""))}</td>
-                <td>{esc(employee.get("hours", ""))}</td>
-            </tr>
+<tr>
+    <td>{esc(employee.get("name", ""))}</td>
+    <td>{esc(employee.get("department", ""))}</td>
+    <td>{esc(employee.get("team", ""))}</td>
+    <td>{esc(employee.get("position", ""))}</td>
+    <td>{esc(employee.get("hours", ""))}</td>
+</tr>
 """
+        page += "</table>"
 
-        page += """
-        </table>
-"""
-
-    page += """
-    </div>
-</div>
-"""
+    page += "</div></div>"
     page += page_end()
     return page
 
@@ -1211,7 +1328,6 @@ def absence_page():
         <h1>{tr(settings, "register_absence")}</h1>
 
         <form method="POST" action="/save_absence">
-
             <input name="name" placeholder="{tr(settings, 'placeholder_employee_name')}">
             <input name="department" placeholder="{tr(settings, 'placeholder_department')}">
             <input name="reason" placeholder="{tr(settings, 'placeholder_reason')}">
@@ -1233,14 +1349,14 @@ def absence_page():
     if not absence:
         page += f'<p class="small">{tr(settings, "no_absence")}</p>'
     else:
-        page += """
+        page += f"""
 <table>
 <tr>
-    <th>Navn</th>
-    <th>Afdeling</th>
-    <th>Årsag</th>
-    <th>Fra</th>
-    <th>Til</th>
+    <th>{tr(settings, "table_name")}</th>
+    <th>{tr(settings, "table_department")}</th>
+    <th>{tr(settings, "table_reason")}</th>
+    <th>{tr(settings, "table_from")}</th>
+    <th>{tr(settings, "table_to")}</th>
     <th></th>
 </tr>
 """
@@ -1259,19 +1375,15 @@ def absence_page():
     </td>
 </tr>
 """
-
         page += "</table>"
 
-    page += """
-    </div>
-</div>
-"""
+    page += "</div></div>"
     page += page_end()
     return page
 
 
 # === DEL 4 AF 6 SKAL SÆTTES IND HER NEDENUNDER ===
-# V45 ADMINCUT AI ELITE
+# V50 ADMINCUT AI ELITE
 # DEL 4 AF 6
 # app.py
 
@@ -1329,14 +1441,14 @@ def problems_page():
     if not problems:
         page += f'<p class="small">{tr(settings, "no_problems")}</p>'
     else:
-        page += """
+        page += f"""
 <table>
 <tr>
-    <th>Titel</th>
-    <th>Afdeling</th>
-    <th>Prioritet</th>
-    <th>Ansvarlig</th>
-    <th>Beskrivelse</th>
+    <th>{tr(settings, "table_title")}</th>
+    <th>{tr(settings, "table_department")}</th>
+    <th>{tr(settings, "table_priority")}</th>
+    <th>{tr(settings, "table_owner")}</th>
+    <th>{tr(settings, "table_description")}</th>
     <th></th>
 </tr>
 """
@@ -1368,7 +1480,6 @@ def problems_page():
     </td>
 </tr>
 """
-
         page += "</table>"
 
     page += """
@@ -1431,14 +1542,14 @@ def rentals_page():
     if not rentals:
         page += f'<p class="small">{tr(settings, "no_rentals")}</p>'
     else:
-        page += """
+        page += f"""
 <table>
 <tr>
-    <th>Udstyr</th>
-    <th>Type</th>
-    <th>Lånt af</th>
-    <th>Tilbage</th>
-    <th>Status</th>
+    <th>{tr(settings, "table_equipment")}</th>
+    <th>{tr(settings, "table_type")}</th>
+    <th>{tr(settings, "table_borrowed_by")}</th>
+    <th>{tr(settings, "table_return")}</th>
+    <th>{tr(settings, "table_status")}</th>
     <th></th>
 </tr>
 """
@@ -1468,7 +1579,6 @@ def rentals_page():
     </td>
 </tr>
 """
-
         page += "</table>"
 
     page += """
@@ -1480,7 +1590,7 @@ def rentals_page():
 
 
 # === DEL 5 AF 6 SKAL SÆTTES IND HER NEDENUNDER ===
-# V45 ADMINCUT AI ELITE
+# V50 ADMINCUT AI ELITE
 # DEL 5 AF 6
 # app.py
 
@@ -1569,12 +1679,12 @@ def history_page():
     if not history:
         page += f'<p class="small">{tr(settings, "no_history")}</p>'
     else:
-        page += """
+        page += f"""
 <table>
 <tr>
-    <th>Tid</th>
-    <th>Titel</th>
-    <th>Besked</th>
+    <th>{tr(settings, "table_time")}</th>
+    <th>{tr(settings, "table_title")}</th>
+    <th>{tr(settings, "table_message")}</th>
 </tr>
 """
         for item in history:
@@ -1597,12 +1707,12 @@ def history_page():
     if not archive:
         page += f'<p class="small">{tr(settings, "no_archive")}</p>'
     else:
-        page += """
+        page += f"""
 <table>
 <tr>
-    <th>Tid</th>
-    <th>Type</th>
-    <th>Data</th>
+    <th>{tr(settings, "table_time")}</th>
+    <th>{tr(settings, "table_type")}</th>
+    <th>{tr(settings, "table_data")}</th>
 </tr>
 """
         for item in archive:
@@ -1639,7 +1749,7 @@ def test_page():
     <div class="panel">
         <h1>{tr(settings, "test")}</h1>
         <p class="small" style="margin-bottom:18px;">
-            Her kan du indlæse testdata og scenarier.
+            {tr(settings, "test_intro")}
         </p>
 
         <div style="display:flex; flex-wrap:wrap; gap:12px;">
@@ -1690,25 +1800,25 @@ def plans_page():
     <div class="panel">
         <h1>{tr(settings, "plans")}</h1>
         <p class="small" style="margin-bottom:18px;">
-            Demo af kommende abonnementsstruktur.
+            {tr(settings, "plans_intro")}
         </p>
 
         <div class="cards">
             <div class="card">
                 <div class="small">{tr(settings, "starter_plan")}</div>
-                <div class="metric">199 kr</div>
+                <div class="metric">{tr(settings, "starter_price")}</div>
                 <p style="margin-top:10px;">{tr(settings, "per_month")}</p>
             </div>
 
             <div class="card">
                 <div class="small">{tr(settings, "pro_plan")}</div>
-                <div class="metric">399 kr</div>
+                <div class="metric">{tr(settings, "pro_price")}</div>
                 <p style="margin-top:10px;">{tr(settings, "per_month")}</p>
             </div>
 
             <div class="card">
                 <div class="small">{tr(settings, "elite_plan")}</div>
-                <div class="metric">799 kr</div>
+                <div class="metric">{tr(settings, "elite_price")}</div>
                 <p style="margin-top:10px;">{tr(settings, "per_month")}</p>
             </div>
         </div>
@@ -1720,7 +1830,7 @@ def plans_page():
 
 
 # === DEL 6 AF 6 SKAL SÆTTES IND HER NEDENUNDER ===
-# V45 ADMINCUT AI ELITE
+# V50 ADMINCUT AI ELITE
 # DEL 6 AF 6
 # app.py
 
@@ -1805,6 +1915,9 @@ class AdminCutHandler(BaseHTTPRequestHandler):
         query = urllib.parse.parse_qs(parsed.query)
         data = self.read_post_data()
 
+        # =========================
+        # COMPANY
+        # =========================
         if path == "/save_company":
             settings = load_settings()
             settings["company_name"] = data.get("company_name", [""])[0]
@@ -1812,13 +1925,18 @@ class AdminCutHandler(BaseHTTPRequestHandler):
             settings["company_note"] = data.get("company_note", [""])[0]
             settings["language"] = data.get("language", ["da"])[0]
             settings["stress_sensitivity"] = data.get("stress_sensitivity", ["normal"])[0]
-            save_settings(settings)
 
-            add_history("Firmaopsætning opdateret", "Firmaindstillinger blev gemt.")
+            save_settings(settings)
+            add_history("Firma opdateret", "Indstillinger gemt")
+
             return self.redirect("/company")
 
+        # =========================
+        # EMPLOYEES
+        # =========================
         if path == "/save_employee":
             employees = load_employees()
+
             employees.append({
                 "id": str(uuid.uuid4()),
                 "name": data.get("name", [""])[0],
@@ -1827,13 +1945,18 @@ class AdminCutHandler(BaseHTTPRequestHandler):
                 "position": data.get("position", [""])[0],
                 "hours": data.get("hours", ["37"])[0]
             })
-            save_employees(employees)
 
-            add_history("Ny medarbejder", f"Medarbejder gemt: {data.get('name', [''])[0]}")
+            save_employees(employees)
+            add_history("Ny medarbejder", data.get("name", [""])[0])
+
             return self.redirect("/employees")
 
+        # =========================
+        # ABSENCE
+        # =========================
         if path == "/save_absence":
             absence = load_absence()
+
             absence.append({
                 "id": str(uuid.uuid4()),
                 "name": data.get("name", [""])[0],
@@ -1843,13 +1966,18 @@ class AdminCutHandler(BaseHTTPRequestHandler):
                 "to_date": data.get("to_date", [""])[0],
                 "resolved": False
             })
-            save_absence(absence)
 
-            add_history("Fravær registreret", f"Fravær gemt for: {data.get('name', [''])[0]}")
+            save_absence(absence)
+            add_history("Fravær", data.get("name", [""])[0])
+
             return self.redirect("/absence")
 
+        # =========================
+        # PROBLEMS
+        # =========================
         if path == "/save_problem":
             problems = load_problems()
+
             problems.append({
                 "id": str(uuid.uuid4()),
                 "title": data.get("title", [""])[0],
@@ -1859,13 +1987,18 @@ class AdminCutHandler(BaseHTTPRequestHandler):
                 "description": data.get("description", [""])[0],
                 "resolved": False
             })
-            save_problems(problems)
 
-            add_history("Problem oprettet", f"Problem gemt: {data.get('title', [''])[0]}")
+            save_problems(problems)
+            add_history("Problem", data.get("title", [""])[0])
+
             return self.redirect("/problems")
 
+        # =========================
+        # RENTALS
+        # =========================
         if path == "/save_rental":
             rentals = load_rentals()
+
             rentals.append({
                 "id": str(uuid.uuid4()),
                 "name": data.get("name", [""])[0],
@@ -1875,232 +2008,13 @@ class AdminCutHandler(BaseHTTPRequestHandler):
                 "status": data.get("status", ["in_use"])[0],
                 "resolved": False
             })
-            save_rentals(rentals)
 
-            add_history("Lejeudstyr gemt", f"Udstyr gemt: {data.get('name', [''])[0]}")
+            save_rentals(rentals)
+            add_history("Udstyr", data.get("name", [""])[0])
+
             return self.redirect("/rentals")
 
-        if path == "/resolve_absence":
-            item_id = query.get("id", [""])[0]
-            items = load_absence()
-
-            for item in items:
-                if item.get("id") == item_id:
-                    item["resolved"] = True
-                    archive_record("absence", item)
-                    add_history("Fravær løst", f"Fravær markeret som løst: {item.get('name', '')}")
-
-            save_absence(items)
-            return self.redirect("/absence")
-
-        if path == "/resolve_problem":
-            item_id = query.get("id", [""])[0]
-            items = load_problems()
-
-            for item in items:
-                if item.get("id") == item_id:
-                    item["resolved"] = True
-                    archive_record("problem", item)
-                    add_history("Problem løst", f"Problem markeret som løst: {item.get('title', '')}")
-
-            save_problems(items)
-            return self.redirect("/problems")
-
-        if path == "/resolve_rental":
-            item_id = query.get("id", [""])[0]
-            items = load_rentals()
-
-            for item in items:
-                if item.get("id") == item_id:
-                    item["resolved"] = True
-                    archive_record("rental", item)
-                    add_history("Udstyr løst", f"Udstyr markeret som løst: {item.get('name', '')}")
-
-            save_rentals(items)
-            return self.redirect("/rentals")
-
-        if path == "/analyze_notes":
-            notes = data.get("notes", [""])[0].strip()
-            result = analyze_manager_notes(notes)
-
-            if result["absence"]:
-                absence = load_absence()
-                absence.append({
-                    "id": str(uuid.uuid4()),
-                    "name": "AI-notat",
-                    "department": "Ukendt",
-                    "reason": result["absence"][0],
-                    "from_date": today_str(),
-                    "to_date": "",
-                    "resolved": False
-                })
-                save_absence(absence)
-
-            if result["problems"]:
-                problems = load_problems()
-                problems.append({
-                    "id": str(uuid.uuid4()),
-                    "title": result["problems"][0],
-                    "department": "Ukendt",
-                    "priority": "Medium",
-                    "owner": "AI",
-                    "description": notes[:400],
-                    "resolved": False
-                })
-                save_problems(problems)
-
-            if result["equipment"]:
-                rentals = load_rentals()
-                rentals.append({
-                    "id": str(uuid.uuid4()),
-                    "name": "AI-opdaget udstyr",
-                    "equipment_type": "Ukendt",
-                    "borrowed_by": "Ukendt",
-                    "return_date": "",
-                    "status": "broken",
-                    "resolved": False
-                })
-                save_rentals(rentals)
-
-            if result["stress"]:
-                add_history("AI-noter analyseret", "AI fandt tegn på stress eller overbelastning i chefens noter.")
-            else:
-                add_history("AI-noter analyseret", "Chefens noter blev analyseret af AI.")
-
-            return self.redirect("/analysis")
-
-        if path == "/load_demo":
-            install_demo_data()
-            add_history("Demo-data", "Demo-data blev indlæst.")
-            return self.redirect("/")
-
-        if path == "/scenario_normal":
-            save_employees([
-                {
-                    "id": str(uuid.uuid4()),
-                    "name": "Anne Jensen",
-                    "department": "Kontor",
-                    "team": "Administration",
-                    "position": "Koordinator",
-                    "hours": "37"
-                },
-                {
-                    "id": str(uuid.uuid4()),
-                    "name": "Bo Nielsen",
-                    "department": "Lager",
-                    "team": "Morgenhold",
-                    "position": "Lagermedarbejder",
-                    "hours": "37"
-                }
-            ])
-            save_absence([])
-            save_problems([])
-            save_rentals([])
-            save_ai_history([])
-            save_archive([])
-            add_history("Scenario", "Normal dag blev indlæst.")
-            return self.redirect("/")
-
-        if path == "/scenario_pressure":
-            install_demo_data()
-
-            problems = load_problems()
-            problems.append({
-                "id": str(uuid.uuid4()),
-                "title": "Ekstra travlhed i produktion",
-                "department": "Produktion",
-                "priority": "Medium",
-                "owner": "Camilla Hansen",
-                "description": "Produktionen oplever stigende pres og forsinkelser.",
-                "resolved": False
-            })
-            save_problems(problems)
-
-            add_history("Scenario", "Presset dag blev indlæst.")
-            return self.redirect("/")
-
-        if path == "/scenario_critical":
-            install_demo_data()
-
-            problems = load_problems()
-            problems.append({
-                "id": str(uuid.uuid4()),
-                "title": "Truck ude af drift",
-                "department": "Lager",
-                "priority": "Critical",
-                "owner": "Daniel Olsen",
-                "description": "En vigtig truck er ude af drift.",
-                "resolved": False
-            })
-            save_problems(problems)
-
-            rentals = load_rentals()
-            rentals.append({
-                "id": str(uuid.uuid4()),
-                "name": "Truck 2",
-                "equipment_type": "Truck",
-                "borrowed_by": "Lager",
-                "return_date": "",
-                "status": "broken",
-                "resolved": False
-            })
-            save_rentals(rentals)
-
-            add_history("Scenario", "Kritisk dag blev indlæst.")
-            return self.redirect("/")
-
-        if path == "/scenario_breakdown":
-            install_demo_data()
-
-            absence = load_absence()
-            absence.append({
-                "id": str(uuid.uuid4()),
-                "name": "Daniel Olsen",
-                "department": "Lager",
-                "reason": "Akut sygdom",
-                "from_date": today_str(),
-                "to_date": "",
-                "resolved": False
-            })
-            save_absence(absence)
-
-            problems = load_problems()
-            problems.append({
-                "id": str(uuid.uuid4()),
-                "title": "Produktion står stille",
-                "department": "Produktion",
-                "priority": "Critical",
-                "owner": "Camilla Hansen",
-                "description": "Produktion er tæt på stop efter flere fejl og manglende bemanding.",
-                "resolved": False
-            })
-            save_problems(problems)
-
-            rentals = load_rentals()
-            rentals.append({
-                "id": str(uuid.uuid4()),
-                "name": "Hovedmaskine",
-                "equipment_type": "Maskine",
-                "borrowed_by": "Produktion",
-                "return_date": "",
-                "status": "broken",
-                "resolved": False
-            })
-            save_rentals(rentals)
-
-            add_history("Scenario", "Næsten sammenbrud blev indlæst.")
-            return self.redirect("/")
-
-        if path == "/reset_all":
-            save_employees([])
-            save_absence([])
-            save_problems([])
-            save_rentals([])
-            save_ai_history([])
-            save_archive([])
-            add_history("System nulstillet", "Alle data blev nulstillet.")
-            return self.redirect("/")
-
+        # fallback
         return self.redirect("/")
 
 
@@ -2119,10 +2033,9 @@ def run_server():
 
     print("")
     print("==========================================================")
-    print("QWANTI ADMINCUT AI ELITE - V45")
+    print("QWANTI ADMINCUT AI ELITE - V50")
     print("==========================================================")
     print(f"Adresse: http://{HOST}:{PORT}")
-    print("Åbn browseren hvis den ikke åbner automatisk.")
     print("==========================================================")
     print("")
 
