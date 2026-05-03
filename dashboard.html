@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>AdminCut AI Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 30px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .header {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #6b7280;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .card h3 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #374151;
+    }
+    .big-number {
+      font-size: 34px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .risk-box {
+      background: #d62828;
+      color: white;
+      text-align: center;
+    }
+    .risk-zone {
+      font-size: 34px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .section {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .section h2 {
+      margin-top: 0;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .muted {
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">AdminCut AI Dashboard</div>
+      <div class="subtitle">Genereret: 02-04-2026 22:20</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Antal noter</h3>
+        <div class="big-number">12</div>
+      </div>
+
+      <div class="card">
+        <h3>Høj prioritet</h3>
+        <div class="big-number">6</div>
+      </div>
+
+      <div class="card">
+        <h3>Middel prioritet</h3>
+        <div class="big-number">3</div>
+      </div>
+
+      <div class="card risk-box">
+        <h3>Risikozone</h3>
+        <div class="risk-zone">RØD</div>
+        <div>Score: 100/100</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Chef-fokus</h2>
+      <ul>
+        <li>drift</li><li>personale</li><li>spild</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Udvikling siden sidst</h2>
+      <p>drift: uændret (4) | personale: uændret (3) | udstyr: uændret (1) | spild: uændret (2) | kunde: uændret (1) | lager: uændret (1)</p>
+    </div>
+
+    <div class="section">
+      <h2>Top-problemer</h2>
+      <ul>
+        <li><strong>Der mangler mælk i kølerummet og det skaber forsinkelse.</strong> <span>(drift)</span></li><li><strong>To medarbejdere meldte sig syge i morges.</strong> <span>(personale)</span></li><li><strong>En ovn virkede ikke korrekt mellem 08 og 10.</strong> <span>(udstyr)</span></li><li><strong>Kunde klagede over ventetid ved udlevering.</strong> <span>(kunde)</span></li><li><strong>En levering kom for sent fra leverandøren.</strong> <span>(lager)</span></li><li><strong>Flere bakker salat måtte smides ud.</strong> <span>(spild)</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Anbefalede handlinger</h2>
+      <ul>
+        <li>Lav hurtig opfølgning på driftsproblemet.</li><li>Undersøg bemanding og dæk sygefravær hurtigst muligt.</li><li>Få udstyr kontrolleret eller repareret hurtigst muligt.</li><li>Følg op på kundeoplevelse og reducér ventetid.</li><li>Tjek leverancer og bestillingsrutiner med det samme.</li><li>Gennemgå spild og justér produktion eller bestilling.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

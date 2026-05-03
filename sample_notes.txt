@@ -1,0 +1,13 @@
+@'
+Der mangler mælk i kølerummet og det skaber forsinkelse.
+To medarbejdere meldte sig syge i morges.
+En ovn virkede ikke korrekt mellem 08 og 10.
+Der blev bestilt for mange rundstykker i dag.
+Kunde klagede over ventetid ved udlevering.
+Der var god stemning i teamet efter frokost.
+En levering kom for sent fra leverandøren.
+Flere bakker salat måtte smides ud.
+Chefen bad om en kort statusrapport inden lukketid.
+En medarbejder foreslog bedre mærkning på hylderne.
+'@ | Set-Content -Path sample_notes.txt -Encoding UTF8
+

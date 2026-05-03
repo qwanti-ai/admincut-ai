@@ -1,0 +1,12 @@
+{
+  "company_name": "AdminCut AI",
+  "company_type": "maler",
+  "custom_departments": [],
+  "custom_areas": [],
+  "custom_vehicle_groups": [],
+  "show_employee_form": false,
+  "show_vehicle_form": false,
+  "show_absence_form": true,
+  "show_problem_form": false,
+  "show_rental_form": true
+}

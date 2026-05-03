@@ -1,0 +1,26 @@
+[
+  {
+    "id": "tsk_20260403201956931578",
+    "department": "Maler",
+    "area": "Lift",
+    "text": ""
+  },
+  {
+    "id": "tsk_20260403203319663038",
+    "department": "Montør",
+    "area": "Service",
+    "text": "Montør er syg"
+  },
+  {
+    "id": "tsk_20260403203328560187",
+    "department": "Montør",
+    "area": "Service",
+    "text": "Materialer mangler"
+  },
+  {
+    "id": "tsk_20260403203358737246",
+    "department": "Montør",
+    "area": "Service",
+    "text": "Akut opgave"
+  }
+]

@@ -1,0 +1,35 @@
+ADMINCUT AI - CHEFRAPPORT
+==================================================
+
+Dato: 02-04-2026 22:20
+
+Antal noter: 12
+Høj prioritet: 6
+Middel prioritet: 3
+Lav prioritet: 3
+
+Samlet risikoscore: 100/100
+Risikozone: RØD
+Chef-fokus:
+1. drift
+2. personale
+3. spild
+
+UDVIKLING SIDEN SIDST:
+drift: uændret (4) | personale: uændret (3) | udstyr: uændret (1) | spild: uændret (2) | kunde: uændret (1) | lager: uændret (1)
+
+TOP-PROBLEMER:
+- Der mangler mælk i kølerummet og det skaber forsinkelse. (drift)
+- To medarbejdere meldte sig syge i morges. (personale)
+- En ovn virkede ikke korrekt mellem 08 og 10. (udstyr)
+- Kunde klagede over ventetid ved udlevering. (kunde)
+- En levering kom for sent fra leverandøren. (lager)
+- Flere bakker salat måtte smides ud. (spild)
+
+ANBEFALEDE HANDLINGER:
+1. Lav hurtig opfølgning på driftsproblemet.
+2. Undersøg bemanding og dæk sygefravær hurtigst muligt.
+3. Få udstyr kontrolleret eller repareret hurtigst muligt.
+4. Følg op på kundeoplevelse og reducér ventetid.
+5. Tjek leverancer og bestillingsrutiner med det samme.
+6. Gennemgå spild og justér produktion eller bestilling.

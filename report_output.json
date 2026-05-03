@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-04-02T22:20:37.587229",
+  "counts": {
+    "priority": {
+      "lav": 3,
+      "høj": 6,
+      "middel": 3
+    },
+    "category": {
+      "drift": 4,
+      "personale": 3,
+      "udstyr": 1,
+      "spild": 2,
+      "kunde": 1,
+      "lager": 1
+    }
+  },
+  "trend_analysis": "drift: uændret (4) | personale: uændret (3) | udstyr: uændret (1) | spild: uændret (2) | kunde: uændret (1) | lager: uændret (1)",
+  "risk_score": 100,
+  "risk_zone": "RØD",
+  "focus_areas": [
+    "drift",
+    "personale",
+    "spild"
+  ],
+  "top_issues": [
+    {
+      "note": "Der mangler mælk i kølerummet og det skaber forsinkelse.",
+      "priority": "høj",
+      "category": "drift"
+    },
+    {
+      "note": "To medarbejdere meldte sig syge i morges.",
+      "priority": "høj",
+      "category": "personale"
+    },
+    {
+      "note": "En ovn virkede ikke korrekt mellem 08 og 10.",
+      "priority": "høj",
+      "category": "udstyr"
+    },
+    {
+      "note": "Kunde klagede over ventetid ved udlevering.",
+      "priority": "høj",
+      "category": "kunde"
+    },
+    {
+      "note": "En levering kom for sent fra leverandøren.",
+      "priority": "høj",
+      "category": "lager"
+    },
+    {
+      "note": "Flere bakker salat måtte smides ud.",
+      "priority": "høj",
+      "category": "spild"
+    }
+  ],
+  "recommended_actions": [
+    "Lav hurtig opfølgning på driftsproblemet.",
+    "Undersøg bemanding og dæk sygefravær hurtigst muligt.",
+    "Få udstyr kontrolleret eller repareret hurtigst muligt.",
+    "Følg op på kundeoplevelse og reducér ventetid.",
+    "Tjek leverancer og bestillingsrutiner med det samme.",
+    "Gennemgå spild og justér produktion eller bestilling."
+  ],
+  "notes": [
+    {
+      "note": "@'",
+      "priority": "lav",
+      "category": "drift"
+    },
+    {
+      "note": "Der mangler mælk i kølerummet og det skaber forsinkelse.",
+      "priority": "høj",
+      "category": "drift"
+    },
+    {
+      "note": "To medarbejdere meldte sig syge i morges.",
+      "priority": "høj",
+      "category": "personale"
+    },
+    {
+      "note": "En ovn virkede ikke korrekt mellem 08 og 10.",
+      "priority": "høj",
+      "category": "udstyr"
+    },
+    {
+      "note": "Der blev bestilt for mange rundstykker i dag.",
+      "priority": "middel",
+      "category": "spild"
+    },
+    {
+      "note": "Kunde klagede over ventetid ved udlevering.",
+      "priority": "høj",
+      "category": "kunde"
+    },
+    {
+      "note": "Der var god stemning i teamet efter frokost.",
+      "priority": "lav",
+      "category": "personale"
+    },
+    {
+      "note": "En levering kom for sent fra leverandøren.",
+      "priority": "høj",
+      "category": "lager"
+    },
+    {
+      "note": "Flere bakker salat måtte smides ud.",
+      "priority": "høj",
+      "category": "spild"
+    },
+    {
+      "note": "Chefen bad om en kort statusrapport inden lukketid.",
+      "priority": "middel",
+      "category": "drift"
+    },
+    {
+      "note": "En medarbejder foreslog bedre mærkning på hylderne.",
+      "priority": "middel",
+      "category": "personale"
+    },
+    {
+      "note": "'@ | Set-Content -Path sample_notes.txt -Encoding UTF8",
+      "priority": "lav",
+      "category": "drift"
+    }
+  ]
+}
